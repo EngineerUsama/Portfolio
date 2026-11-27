@@ -1,0 +1,394 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-heading: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-brush: var(--font-brush), "Segoe Script", cursive;
+  --color-accent: #ff3b2f;
+  --color-ink: #09090b;
+}
+
+html {
+  background: #09090b;
+  color-scheme: dark;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  background: #09090b;
+  color: #e4e4e7;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+::selection {
+  background: #ff3b2f;
+  color: #09090b;
+}
+
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+/* ---------- build mode: nothing shows until a cursor builds it ---------- */
+
+html.build-mode [data-build]:not(.is-built) {
+  visibility: hidden;
+}
+
+/* ---------- boot loader ---------- */
+
+#boot {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  place-items: center;
+  background: #09090b;
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s;
+}
+html.build-mode #boot {
+  display: grid;
+}
+#boot.boot-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.boot-bar {
+  height: 2px;
+  width: 11rem;
+  background: #27272a;
+  overflow: hidden;
+}
+.boot-bar > span {
+  display: block;
+  height: 100%;
+  background: #ff3b2f;
+  transform-origin: left;
+  animation: boot-fill 1.3s ease-out forwards;
+}
+@keyframes boot-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- robot cursors ---------- */
+
+.agent-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  overflow: hidden;
+}
+.agent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  will-change: transform;
+}
+.agent.on {
+  opacity: 1;
+}
+.agent .arrow {
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
+}
+.agent-tag {
+  position: absolute;
+  left: 12px;
+  top: 17px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 4px;
+  border-radius: 7px;
+  color: #09090b;
+  font: 600 11px/1.25 var(--font-geist-mono), ui-monospace, monospace;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+.agent-tag svg {
+  display: block;
+  flex: none;
+}
+.agent-tag .led {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 3.4s infinite;
+}
+.agent-tag .led:nth-of-type(2) {
+  animation-delay: 0.06s;
+}
+.agent-tag .ant {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: antenna 1.3s ease-in-out infinite;
+}
+@keyframes blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes antenna {
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+
+/* ---------- wireframe box ---------- */
+
+.wire {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 1px solid #3b82f6;
+  background: rgba(59, 130, 246, 0.07);
+  will-change: transform, width, height;
+}
+.wire i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #09090b;
+  border: 1px solid #60a5fa;
+}
+.wire i.tl {
+  left: -4px;
+  top: -4px;
+}
+.wire i.tr {
+  right: -4px;
+  top: -4px;
+}
+.wire i.bl {
+  left: -4px;
+  bottom: -4px;
+}
+.wire i.br {
+  right: -4px;
+  bottom: -4px;
+}
+.wire b {
+  position: absolute;
+  left: -1px;
+  bottom: 100%;
+  margin-bottom: 5px;
+  padding: 1px 6px;
+  background: #3b82f6;
+  color: #fff;
+  font: 500 10px/1.5 var(--font-geist-mono), ui-monospace, monospace;
+  white-space: nowrap;
+}
+
+/* ---------- typing caret ---------- */
+
+.t-caret {
+  position: relative;
+  display: inline-block;
+  width: 0;
+}
+.t-caret::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  width: 2px;
+  height: 0.85em;
+  background: #ff3b2f;
+}
+
+/* ---------- hero ---------- */
+
+.metal {
+  background-image:
+    linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.55) 50%, transparent 58%),
+    linear-gradient(to bottom, #ff3b2f 0%, #c21d13 38%, #4a0f0b 72%, #09090b 100%);
+  background-size:
+    260% 100%,
+    100% 100%;
+  background-repeat: no-repeat;
+  background-position:
+    160% 0,
+    0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: sheen 7s linear infinite;
+}
+@keyframes sheen {
+  0% {
+    background-position:
+      160% 0,
+      0 0;
+  }
+  55%,
+  100% {
+    background-position:
+      -60% 0,
+      0 0;
+  }
+}
+
+.fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
+
+/* ---------- marquee (moves right to left) ---------- */
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  padding: 0.8rem 1.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+.btn:active {
+  filter: brightness(0.9);
+}
+.btn:focus-visible,
+.dock-btn:focus-visible,
+a:focus-visible {
+  outline: 2px solid #ff3b2f;
+  outline-offset: 3px;
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.btn-primary {
+  background: #ff3b2f;
+  color: #09090b;
+}
+.btn-primary:hover {
+  background: #ff6055;
+}
+.btn-ghost {
+  border-color: #3f3f46;
+  color: #e4e4e7;
+  background: transparent;
+}
+.btn-ghost:hover {
+  border-color: #a1a1aa;
+  background: #18181b;
+}
+
+/* ---------- dock ---------- */
+
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 0.55rem;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #d4d4d8;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+.dock-btn:hover {
+  background: #27272a;
+  color: #fff;
+}
+.dock-btn:active {
+  background: #3f3f46;
+}
+.dock-btn[data-on="true"] {
+  color: #ff3b2f;
+}
+.dock-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.dock-btn kbd {
+  display: none;
+  border: 1px solid #3f3f46;
+  border-radius: 0.3rem;
+  padding: 0 0.3rem;
+  font: 500 0.65rem/1.4 var(--font-geist-mono), ui-monospace, monospace;
+  color: #a1a1aa;
+}
+@media (min-width: 768px) {
+  .dock-btn kbd {
+    display: inline-block;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .metal,
+  .marquee-track {
+    animation: none;
+  }
+}
