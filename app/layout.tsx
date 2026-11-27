@@ -31,8 +31,7 @@ var d=document.documentElement;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 var q=new URLSearchParams(location.search).get('agents');
 var saved=null;try{saved=localStorage.getItem('agents')}catch(e){}
-var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var on=q==='on'?true:q==='off'?false:saved==='off'?false:saved==='on'?true:!rm;
+var on=q==='off'?false:saved==='off'?false:true;
 if(on){d.classList.add('build-mode');
 setTimeout(function(){if(!window.__engineReady){d.classList.remove('build-mode')}},8000)}
 }catch(e){}})();`;
