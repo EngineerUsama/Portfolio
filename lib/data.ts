@@ -110,6 +110,7 @@ export const stack: string[] = [
   "DAX",
   "Power Query",
   "Microsoft Fabric",
+  "IBM Cognos Analytics",
   "Excel",
   "SQL",
   "Python",
@@ -156,6 +157,12 @@ export const record: RecordEntry[] = [
     title: "Freelance, Level 2 Seller",
     org: "Fiverr, remote",
     note: "End to end delivery for international clients.",
+  },
+  {
+    date: "Dec 2026",
+    kind: "Certification",
+    title: "IBM Data Analyst Professional",
+    org: "IBM, Coursera",
   },
   {
     date: "Nov 2026",
@@ -230,35 +237,53 @@ export const record: RecordEntry[] = [
 ];
 
 export const aboutParagraphs = [
-  "I am a Microsoft Certified Fabric Analytics Engineer and a PEC Certified Software Engineer based in Islamabad. I turn complex, messy datasets into reporting that people can trust, across business intelligence, regulatory reporting, data transformation and automation.",
+  "I am a Microsoft Certified Fabric Analytics Engineer, an IBM Data Analyst Professional and a PEC Certified Software Engineer based in Islamabad. I turn complex, messy datasets into reporting that people can trust, across business intelligence, regulatory reporting, data transformation and automation.",
   "Most of my work has been for international clients in financial services, retail and petroleum. I like the unglamorous steps that make a report reliable, such as ingestion, reconciliation and validation, and I am preparing for the PL-300 Power BI Data Analyst exam.",
 ];
 
 export const skillGroups: { title: string; items: string[] }[] = [
   {
     title: "Business intelligence",
-    items: ["Power BI", "DAX", "Power Query", "Microsoft Fabric", "Excel", "Dashboards"],
+    items: [
+      "Power BI",
+      "DAX",
+      "Power Query",
+      "IBM Cognos Analytics",
+      "Microsoft Fabric",
+      "Excel",
+      "Advanced Excel",
+      "Dashboard development",
+      "Data visualization",
+    ],
   },
   {
     title: "Data analytics",
     items: [
       "SQL",
+      "RDBMS",
       "Python",
+      "Exploratory data analysis",
       "Statistical analysis",
       "Data modelling",
-      "Data mining",
-      "Validation",
-      "Reconciliation",
+      "Data wrangling",
+      "Data validation",
+      "Data reconciliation",
+      "Data transformation",
+      "Data quality",
       "ETL",
     ],
   },
   {
     title: "Engineering and cloud",
-    items: ["Microsoft Fabric", "AWS", "Amazon S3", "AWS Glue", "State Machines", "Workflow automation"],
+    items: ["Microsoft Fabric", "AWS", "Amazon S3", "AWS Glue", "State Machines", "Data ingestion", "Workflow automation"],
   },
   {
     title: "Enterprise systems",
-    items: ["MySQL", "SAP ERP", "Dynamics 365", "QuickBooks", "QuickBooks POS"],
+    items: ["MySQL", "SAP", "SAP ERP", "Dynamics 365", "QuickBooks", "QuickBooks POS"],
+  },
+  {
+    title: "Programming and libraries",
+    items: ["Python", "Pandas", "NumPy", "Matplotlib", "Plotly"],
   },
   {
     title: "Working with people",
@@ -268,6 +293,7 @@ export const skillGroups: { title: string; items: string[] }[] = [
       "Project management",
       "Agile",
       "Client management",
+      "Root cause analysis",
     ],
   },
 ];
